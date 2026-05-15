@@ -30,12 +30,22 @@ export async function generatePdf(reportId: string, agencySlug: string): Promise
 
   const template = templateMap[report.report_type] || 'reports/generic.html';
 
+  const evidenceItems = ['property'].includes(report.report_type)
+    ? await db('evidence_items').where({ report_id: reportId })
+    : [];
+
+  const evidenceFiles = report.report_type === 'digital'
+    ? await db('evidence_files').where({ report_id: reportId })
+    : [];
+
   const html = nunjucks.render(template, {
     report,
     fields,
     submitter,
     caseRecord,
     agency,
+    evidence_items: evidenceItems,
+    evidence_files: evidenceFiles,
     isDraft: report.status === 'Draft' || report.status === 'Pending',
     generatedAt: new Date().toLocaleString(),
   });

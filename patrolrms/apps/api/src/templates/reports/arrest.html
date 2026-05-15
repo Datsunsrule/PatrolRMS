@@ -1,0 +1,59 @@
+{% extends "reports/base.html" %}
+{% block title %}Arrest Report{% endblock %}
+{% block content %}
+<div class="section">
+  <div class="section-label">Routing</div>
+  <div class="grid">
+    <div class="field"><div class="field-label">Case Number</div><div class="field-value">{{ fields.case_number }}</div></div>
+    <div class="field"><div class="field-label">Report Date</div><div class="field-value">{{ fields.report_date }}</div></div>
+    <div class="field"><div class="field-label">Arrest Date</div><div class="field-value">{{ fields.arrest_date }}</div></div>
+    <div class="field"><div class="field-label">Arrest Time</div><div class="field-value">{{ fields.arrest_time }}</div></div>
+    <div class="field"><div class="field-label">Arrest Type</div><div class="field-value">{{ fields.arrest_type }}</div></div>
+    <div class="field"><div class="field-label">Transport Method</div><div class="field-value">{{ fields.transport_method }}</div></div>
+    <div class="field"><div class="field-label">Book Date</div><div class="field-value">{{ fields.book_date }}</div></div>
+    <div class="field"><div class="field-label">Book Time</div><div class="field-value">{{ fields.book_time }}</div></div>
+    <div class="field"><div class="field-label">Book Location</div><div class="field-value">{{ fields.book_location }}</div></div>
+    <div class="field"><div class="field-label">Booking Number</div><div class="field-value">{{ fields.booking_number }}</div></div>
+    <div class="field"><div class="field-label">Arrest Location</div><div class="field-value">{{ fields.arrest_location }}</div></div>
+    <div class="field"><div class="field-label">Station</div><div class="field-value">{{ fields.station }}</div></div>
+  </div>
+</div>
+<div class="section">
+  <div class="section-label">Arrestee Information</div>
+  <div class="grid">
+    <div class="field"><div class="field-label">Name</div><div class="field-value">{{ fields.arrestee_name }}</div></div>
+    <div class="field"><div class="field-label">DOB</div><div class="field-value">{{ fields.arrestee_dob }}</div></div>
+    <div class="field"><div class="field-label">Age</div><div class="field-value">{{ fields.arrestee_age }}</div></div>
+    <div class="field"><div class="field-label">Sex</div><div class="field-value">{{ fields.arrestee_sex }}</div></div>
+    <div class="field"><div class="field-label">Race</div><div class="field-value">{{ fields.arrestee_race }}</div></div>
+    <div class="field"><div class="field-label">SSN</div><div class="field-value">***-**-****</div></div>
+    <div class="field"><div class="field-label">Driver License</div><div class="field-value">{{ fields.dl_number }}</div></div>
+    <div class="field"><div class="field-label">DL State</div><div class="field-value">{{ fields.dl_state }}</div></div>
+    <div class="field"><div class="field-label">Height</div><div class="field-value">{{ fields.height }}</div></div>
+    <div class="field"><div class="field-label">Weight</div><div class="field-value">{{ fields.weight }}</div></div>
+    <div class="field"><div class="field-label">Hair</div><div class="field-value">{{ fields.hair }}</div></div>
+    <div class="field"><div class="field-label">Eyes</div><div class="field-value">{{ fields.eyes }}</div></div>
+    <div class="field"><div class="field-label">Build</div><div class="field-value">{{ fields.build }}</div></div>
+    <div class="field"><div class="field-label">Complexion</div><div class="field-value">{{ fields.complexion }}</div></div>
+    <div class="field"><div class="field-label">Tattoos / Marks</div><div class="field-value">{{ fields.tattoos }}</div></div>
+    <div class="field"><div class="field-label">Scars</div><div class="field-value">{{ fields.scars }}</div></div>
+    <div class="field"><div class="field-label">Prior Arrests</div><div class="field-value">{{ fields.prior_arrests }}</div></div>
+    <div class="field"><div class="field-label">Gang Affiliation</div><div class="field-value">{{ fields.gang_affiliation }}</div></div>
+  </div>
+</div>
+<div class="section">
+  <div class="section-label">Property Seized</div>
+  <div class="narrative">{{ fields.property_seized }}</div>
+</div>
+<div class="section">
+  <div class="section-label">Narrative</div>
+  <div class="narrative">{{ fields.narrative }}</div>
+</div>
+<div class="section">
+  <div class="section-label">Disposition</div>
+  <div class="grid">
+    <div class="field"><div class="field-label">Disposition</div><div class="field-value">{{ fields.disposition }}</div></div>
+    <div class="field"><div class="field-label">Conditions of Release</div><div class="field-value">{{ fields.conditions_of_release }}</div></div>
+  </div>
+</div>
+{% endblock %}

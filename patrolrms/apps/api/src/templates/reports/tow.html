@@ -1,0 +1,46 @@
+{% extends "reports/base.html" %}
+{% block title %}Tow / Impound Report{% endblock %}
+{% block content %}
+<div class="section">
+  <div class="section-label">Routing</div>
+  <div class="grid">
+    <div class="field"><div class="field-label">Case Number</div><div class="field-value">{{ fields.case_number }}</div></div>
+    <div class="field"><div class="field-label">Report Date</div><div class="field-value">{{ fields.report_date }}</div></div>
+    <div class="field"><div class="field-label">Tow Date</div><div class="field-value">{{ fields.tow_date }}</div></div>
+    <div class="field"><div class="field-label">Tow Time</div><div class="field-value">{{ fields.tow_time }}</div></div>
+    <div class="field"><div class="field-label">Requesting Officer</div><div class="field-value">{{ fields.reporting_officer }}</div></div>
+    <div class="field"><div class="field-label">Badge</div><div class="field-value">{{ fields.badge_number }}</div></div>
+    <div class="field"><div class="field-label">Station</div><div class="field-value">{{ fields.station }}</div></div>
+  </div>
+</div>
+<div class="section">
+  <div class="section-label">Vehicle</div>
+  <div class="grid">
+    <div class="field"><div class="field-label">Year / Make / Model</div><div class="field-value">{{ fields.veh_year }} {{ fields.veh_make }} {{ fields.veh_model }}</div></div>
+    <div class="field"><div class="field-label">Color</div><div class="field-value">{{ fields.veh_color }}</div></div>
+    <div class="field"><div class="field-label">Plate</div><div class="field-value">{{ fields.veh_plate }} / {{ fields.veh_plate_state }}</div></div>
+    <div class="field"><div class="field-label">VIN</div><div class="field-value">{{ fields.vin }}</div></div>
+    <div class="field"><div class="field-label">Registered Owner</div><div class="field-value">{{ fields.owner_name }}</div></div>
+    <div class="field"><div class="field-label">Owner Phone</div><div class="field-value">{{ fields.owner_phone }}</div></div>
+  </div>
+</div>
+<div class="section">
+  <div class="section-label">Tow Details</div>
+  <div class="grid">
+    <div class="field"><div class="field-label">Tow Company</div><div class="field-value">{{ fields.tow_company }}</div></div>
+    <div class="field"><div class="field-label">Driver Name</div><div class="field-value">{{ fields.driver_name }}</div></div>
+    <div class="field"><div class="field-label">Truck #</div><div class="field-value">{{ fields.truck_number }}</div></div>
+    <div class="field"><div class="field-label">Storage Location</div><div class="field-value">{{ fields.storage_location }}</div></div>
+    <div class="field"><div class="field-label">Storage Address</div><div class="field-value">{{ fields.storage_address }}</div></div>
+    <div class="field"><div class="field-label">Release Auth.</div><div class="field-value">{{ fields.release_auth }}</div></div>
+  </div>
+</div>
+<div class="section">
+  <div class="section-label">Vehicle Condition</div>
+  <div class="narrative">{{ fields.vehicle_condition }}</div>
+</div>
+<div class="section">
+  <div class="section-label">Notes / Disposition</div>
+  <div class="narrative">{{ fields.notes }}</div>
+</div>
+{% endblock %}

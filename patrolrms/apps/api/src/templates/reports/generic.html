@@ -1,0 +1,13 @@
+{% extends "reports/base.html" %}
+{% block title %}{{ report.report_type | upper }} Report{% endblock %}
+{% block content %}
+<div class="section">
+  <div class="section-label">Report Fields</div>
+  {% for key, value in fields %}
+  <div class="field">
+    <div class="field-label">{{ key | replace("_", " ") }}</div>
+    <div class="field-value">{{ value }}</div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

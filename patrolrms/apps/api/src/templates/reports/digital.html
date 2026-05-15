@@ -1,0 +1,42 @@
+{% extends "reports/base.html" %}
+{% block title %}Digital Evidence Folder{% endblock %}
+{% block content %}
+<div class="section">
+  <div class="section-label">Case Information</div>
+  <div class="grid">
+    <div class="field"><div class="field-label">Case Number</div><div class="field-value">{{ fields.case_number }}</div></div>
+    <div class="field"><div class="field-label">Report Date</div><div class="field-value">{{ fields.report_date }}</div></div>
+    <div class="field"><div class="field-label">Officer</div><div class="field-value">{{ fields.reporting_officer }}</div></div>
+    <div class="field"><div class="field-label">Badge</div><div class="field-value">{{ fields.badge_number }}</div></div>
+  </div>
+</div>
+<div class="section">
+  <div class="section-label">Attached Files</div>
+  <table style="width:100%;border-collapse:collapse;font-size:10px;">
+    <thead>
+      <tr style="background:#f8f9fa;border-bottom:1px solid #e1e4e8;">
+        <th style="padding:4px 8px;text-align:left;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#6b7280;">#</th>
+        <th style="padding:4px 8px;text-align:left;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#6b7280;">Filename</th>
+        <th style="padding:4px 8px;text-align:left;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#6b7280;">Type</th>
+        <th style="padding:4px 8px;text-align:left;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#6b7280;">Size</th>
+        <th style="padding:4px 8px;text-align:left;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#6b7280;">Uploaded</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% if evidence_files %}
+        {% for file in evidence_files %}
+        <tr style="border-bottom:1px solid #e1e4e8;">
+          <td style="padding:4px 8px;">{{ loop.index }}</td>
+          <td style="padding:4px 8px;">{{ file.original_name }}</td>
+          <td style="padding:4px 8px;">{{ file.mime_type }}</td>
+          <td style="padding:4px 8px;">{{ file.file_size }}</td>
+          <td style="padding:4px 8px;">{{ file.uploaded_at }}</td>
+        </tr>
+        {% endfor %}
+      {% else %}
+        <tr><td colspan="5" style="padding:8px;color:#9ca3af;text-align:center;">No files attached</td></tr>
+      {% endif %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

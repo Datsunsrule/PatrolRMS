@@ -1,14 +1,15 @@
 import { Router, Request, Response } from 'express';
 import { db } from '../db/client';
 
-export const evidenceRouter = Router();
+// Mounted at /v1/reports  — handles /reports/:reportId/evidence
+export const reportEvidenceRouter = Router({ mergeParams: true });
 
-evidenceRouter.get('/reports/:reportId/evidence', async (req: Request, res: Response) => {
+reportEvidenceRouter.get('/:reportId/evidence', async (req: Request, res: Response) => {
   const items = await db('evidence_items').where({ report_id: req.params.reportId }).orderBy('created_at');
   res.json(items);
 });
 
-evidenceRouter.post('/reports/:reportId/evidence', async (req: Request, res: Response) => {
+reportEvidenceRouter.post('/:reportId/evidence', async (req: Request, res: Response) => {
   const { item_number, description, quantity, category, condition, storage_loc, collected_at } = req.body;
   const [item] = await db('evidence_items')
     .insert({
@@ -25,6 +26,9 @@ evidenceRouter.post('/reports/:reportId/evidence', async (req: Request, res: Res
     .returning('*');
   res.status(201).json(item);
 });
+
+// Mounted at /v1/evidence  — handles /evidence/:id and /evidence/:id/custody
+export const evidenceRouter = Router();
 
 evidenceRouter.put('/:id', async (req: Request, res: Response) => {
   const [updated] = await db('evidence_items').where({ id: req.params.id }).update(req.body).returning('*');

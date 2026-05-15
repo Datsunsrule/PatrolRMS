@@ -1,0 +1,71 @@
+{% extends "reports/base.html" %}
+{% block title %}Traffic Collision Report{% endblock %}
+{% block content %}
+<div class="section">
+  <div class="section-label">Location</div>
+  <div class="grid">
+    <div class="field"><div class="field-label">Case Number</div><div class="field-value">{{ fields.case_number }}</div></div>
+    <div class="field"><div class="field-label">Collision Date</div><div class="field-value">{{ fields.collision_date }}</div></div>
+    <div class="field"><div class="field-label">Collision Time</div><div class="field-value">{{ fields.collision_time }}</div></div>
+    <div class="field"><div class="field-label">NCIC ORI</div><div class="field-value">{{ fields.ncic_ori }}</div></div>
+    <div class="field"><div class="field-label">Jurisdiction</div><div class="field-value">{{ fields.jurisdiction }}</div></div>
+    <div class="field"><div class="field-label">Beat</div><div class="field-value">{{ fields.beat }}</div></div>
+    <div class="field"><div class="field-label">County</div><div class="field-value">{{ fields.county }}</div></div>
+    <div class="field"><div class="field-label">City</div><div class="field-value">{{ fields.city }}</div></div>
+    <div class="field"><div class="field-label">Primary Road</div><div class="field-value">{{ fields.primary_road }}</div></div>
+    <div class="field"><div class="field-label">Cross Street</div><div class="field-value">{{ fields.cross_street }}</div></div>
+    <div class="field"><div class="field-label">GPS</div><div class="field-value">{{ fields.gps_lat }}, {{ fields.gps_lng }}</div></div>
+  </div>
+</div>
+<div class="section">
+  <div class="section-label">Collision Details</div>
+  <div class="grid">
+    <div class="field"><div class="field-label">Collision Type</div><div class="field-value">{{ fields.collision_type }}</div></div>
+    <div class="field"><div class="field-label">Overall Severity</div><div class="field-value">{{ fields.overall_severity }}</div></div>
+    <div class="field"><div class="field-label">PCF Violation Code</div><div class="field-value">{{ fields.pcf_code }}</div></div>
+    <div class="field"><div class="field-label">PCF Description</div><div class="field-value">{{ fields.pcf_description }}</div></div>
+    <div class="field"><div class="field-label">Hit &amp; Run</div><div class="field-value">{{ fields.hit___run }}</div></div>
+    <div class="field"><div class="field-label">Alcohol/Drug</div><div class="field-value">{{ fields.alcohol_drug_involved }}</div></div>
+    <div class="field"><div class="field-label">Killed</div><div class="field-value">{{ fields.killed }}</div></div>
+    <div class="field"><div class="field-label">Injured Severe</div><div class="field-value">{{ fields.injured_severe }}</div></div>
+    <div class="field"><div class="field-label">Injured Other</div><div class="field-value">{{ fields.injured_other }}</div></div>
+    <div class="field"><div class="field-label">Injured Complaint</div><div class="field-value">{{ fields.injured_complaint }}</div></div>
+  </div>
+</div>
+<div class="section">
+  <div class="section-label">Conditions</div>
+  <div class="grid">
+    <div class="field"><div class="field-label">Lighting</div><div class="field-value">{{ fields.lighting }}</div></div>
+    <div class="field"><div class="field-label">Weather</div><div class="field-value">{{ fields.weather }}</div></div>
+    <div class="field"><div class="field-label">Road Surface</div><div class="field-value">{{ fields.road_surface }}</div></div>
+    <div class="field"><div class="field-label">Road Type</div><div class="field-value">{{ fields.road_type }}</div></div>
+    <div class="field"><div class="field-label">Speed Limit</div><div class="field-value">{{ fields.speed_limit }}</div></div>
+  </div>
+</div>
+<div class="section">
+  <div class="section-label">Party 1</div>
+  <div class="grid">
+    <div class="field"><div class="field-label">Name</div><div class="field-value">{{ fields.p1_name }}</div></div>
+    <div class="field"><div class="field-label">DOB</div><div class="field-value">{{ fields.p1_dob }}</div></div>
+    <div class="field"><div class="field-label">Vehicle</div><div class="field-value">{{ fields.p1_veh_year }} {{ fields.p1_veh_make }} {{ fields.p1_veh_model }} {{ fields.p1_veh_color }}</div></div>
+    <div class="field"><div class="field-label">Plate</div><div class="field-value">{{ fields.p1_veh_plate }} {{ fields.p1_veh_plate_state }}</div></div>
+    <div class="field"><div class="field-label">Injuries</div><div class="field-value">{{ fields.p1_injuries }}</div></div>
+    <div class="field"><div class="field-label">Insurance</div><div class="field-value">{{ fields.p1_insurance }}</div></div>
+  </div>
+</div>
+<div class="section">
+  <div class="section-label">Party 2</div>
+  <div class="grid">
+    <div class="field"><div class="field-label">Name</div><div class="field-value">{{ fields.p2_name }}</div></div>
+    <div class="field"><div class="field-label">DOB</div><div class="field-value">{{ fields.p2_dob }}</div></div>
+    <div class="field"><div class="field-label">Vehicle</div><div class="field-value">{{ fields.p2_veh_year }} {{ fields.p2_veh_make }} {{ fields.p2_veh_model }} {{ fields.p2_veh_color }}</div></div>
+    <div class="field"><div class="field-label">Plate</div><div class="field-value">{{ fields.p2_veh_plate }} {{ fields.p2_veh_plate_state }}</div></div>
+    <div class="field"><div class="field-label">Injuries</div><div class="field-value">{{ fields.p2_injuries }}</div></div>
+    <div class="field"><div class="field-label">Insurance</div><div class="field-value">{{ fields.p2_insurance }}</div></div>
+  </div>
+</div>
+<div class="section">
+  <div class="section-label">Narrative</div>
+  <div class="narrative">{{ fields.narrative }}</div>
+</div>
+{% endblock %}

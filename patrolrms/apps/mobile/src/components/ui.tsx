@@ -74,9 +74,20 @@ export function TopBar({ title, icon, onHome, onBack, subtitle, rightContent }: 
 }
 
 // ── Card ─────────────────────────────────────────────────────────────────────
-export function Card({ children, style, className = '' }: { children: React.ReactNode; style?: React.CSSProperties; className?: string }) {
+export function Card({ children, style, className = '', onClick, onContextMenu }: {
+  children: React.ReactNode;
+  style?: React.CSSProperties;
+  className?: string;
+  onClick?: () => void;
+  onContextMenu?: (e: React.MouseEvent<HTMLDivElement>) => void;
+}) {
   return (
-    <div className={`bg-white rounded-card shadow-sm border border-border ${className}`} style={style}>
+    <div
+      className={`bg-white rounded-card shadow-sm border border-border ${className}`}
+      style={style}
+      onClick={onClick}
+      onContextMenu={onContextMenu}
+    >
       {children}
     </div>
   );

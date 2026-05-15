@@ -1,0 +1,51 @@
+{% extends "reports/base.html" %}
+{% block title %}Property &amp; Evidence Log{% endblock %}
+{% block content %}
+<div class="section">
+  <div class="section-label">Collection Information</div>
+  <div class="grid">
+    <div class="field"><div class="field-label">Case Number</div><div class="field-value">{{ fields.case_number }}</div></div>
+    <div class="field"><div class="field-label">Report Date</div><div class="field-value">{{ fields.report_date }}</div></div>
+    <div class="field"><div class="field-label">Collecting Officer</div><div class="field-value">{{ fields.reporting_officer }}</div></div>
+    <div class="field"><div class="field-label">Badge</div><div class="field-value">{{ fields.badge_number }}</div></div>
+    <div class="field"><div class="field-label">Collection Location</div><div class="field-value">{{ fields.collection_location }}</div></div>
+    <div class="field"><div class="field-label">Collection Date/Time</div><div class="field-value">{{ fields.collection_date }} {{ fields.collection_time }}</div></div>
+    <div class="field"><div class="field-label">Storage Location</div><div class="field-value">{{ fields.storage_location }}</div></div>
+  </div>
+</div>
+<div class="section">
+  <div class="section-label">Notes</div>
+  <div class="narrative">{{ fields.notes }}</div>
+</div>
+<div class="section">
+  <div class="section-label">Evidence Items</div>
+  <table style="width:100%;border-collapse:collapse;font-size:10px;">
+    <thead>
+      <tr style="background:#f8f9fa;border-bottom:1px solid #e1e4e8;">
+        <th style="padding:4px 8px;text-align:left;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#6b7280;">Item #</th>
+        <th style="padding:4px 8px;text-align:left;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#6b7280;">Description</th>
+        <th style="padding:4px 8px;text-align:left;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#6b7280;">Qty</th>
+        <th style="padding:4px 8px;text-align:left;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#6b7280;">Category</th>
+        <th style="padding:4px 8px;text-align:left;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#6b7280;">Condition</th>
+        <th style="padding:4px 8px;text-align:left;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#6b7280;">Storage</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% if evidence_items %}
+        {% for item in evidence_items %}
+        <tr style="border-bottom:1px solid #e1e4e8;">
+          <td style="padding:4px 8px;">{{ item.item_number }}</td>
+          <td style="padding:4px 8px;">{{ item.description }}</td>
+          <td style="padding:4px 8px;">{{ item.quantity }}</td>
+          <td style="padding:4px 8px;">{{ item.category }}</td>
+          <td style="padding:4px 8px;">{{ item.condition }}</td>
+          <td style="padding:4px 8px;">{{ item.storage_loc }}</td>
+        </tr>
+        {% endfor %}
+      {% else %}
+        <tr><td colspan="6" style="padding:8px;color:#9ca3af;text-align:center;">No items logged</td></tr>
+      {% endif %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

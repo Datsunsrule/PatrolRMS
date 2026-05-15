@@ -1,5 +1,6 @@
 import { Routes, Route, Navigate } from 'react-router-dom';
 import { useAuthStore } from './store/authStore';
+import { useIdleTimeout } from './hooks/useIdleTimeout';
 import LoginScreen from './screens/LoginScreen';
 import LocationScreen from './screens/LocationScreen';
 import CaseListScreen from './screens/CaseListScreen';
@@ -19,6 +20,7 @@ function PrivateRoute({ children }: { children: React.ReactNode }) {
 }
 
 export default function App() {
+  useIdleTimeout();
   return (
     <div className="h-full flex flex-col bg-bg">
       <Routes>

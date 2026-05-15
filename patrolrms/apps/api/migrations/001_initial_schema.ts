@@ -34,7 +34,7 @@ export async function up(knex: Knex): Promise<void> {
     t.string('role').notNullable().defaultTo('officer');
     t.uuid('default_location').references('id').inTable('locations').nullable();
     t.boolean('active').defaultTo(true);
-    t.integer('failed_attempts').defaultTo(0);
+    t.integer('failed_attempts').defaultTo(0).notNullable();
     t.timestamp('last_login', { useTz: true }).nullable();
     t.timestamp('created_at', { useTz: true }).defaultTo(knex.fn.now());
   });

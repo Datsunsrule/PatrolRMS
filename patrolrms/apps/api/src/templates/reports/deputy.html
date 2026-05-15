@@ -1,0 +1,47 @@
+{% extends "reports/base.html" %}
+{% block title %}Deputy's Report / Activity Log{% endblock %}
+{% block content %}
+<div class="section">
+  <div class="section-label">Activity</div>
+  <div class="grid">
+    <div class="field"><div class="field-label">Date</div><div class="field-value">{{ fields.report_date }}</div></div>
+    <div class="field"><div class="field-label">Officer</div><div class="field-value">{{ fields.reporting_officer }}</div></div>
+    <div class="field"><div class="field-label">Badge</div><div class="field-value">{{ fields.badge_number }}</div></div>
+    <div class="field"><div class="field-label">Station</div><div class="field-value">{{ fields.station }}</div></div>
+    <div class="field"><div class="field-label">Start Time</div><div class="field-value">{{ fields.start_time }}</div></div>
+    <div class="field"><div class="field-label">End Time</div><div class="field-value">{{ fields.end_time }}</div></div>
+    <div class="field"><div class="field-label">Beat / Patrol Area</div><div class="field-value">{{ fields.beat }}</div></div>
+    <div class="field"><div class="field-label">Vehicle Unit #</div><div class="field-value">{{ fields.vehicle_unit }}</div></div>
+    <div class="field"><div class="field-label">Mileage Start</div><div class="field-value">{{ fields.mileage_start }}</div></div>
+    <div class="field"><div class="field-label">Mileage End</div><div class="field-value">{{ fields.mileage_end }}</div></div>
+  </div>
+</div>
+<div class="section">
+  <div class="section-label">Narrative / Summary</div>
+  <div class="narrative">{{ fields.narrative }}</div>
+</div>
+{% if fields.force_used %}
+<div class="section">
+  <div class="section-label">Use of Force</div>
+  <div class="grid">
+    <div class="field"><div class="field-label">Type of Force</div><div class="field-value">{{ fields.force_type }}</div></div>
+    <div class="field"><div class="field-label">Reason</div><div class="field-value">{{ fields.force_reason }}</div></div>
+    <div class="field"><div class="field-label">Injury to Subject</div><div class="field-value">{{ "Yes" if fields.subject_injury else "No" }}</div></div>
+    <div class="field"><div class="field-label">Medical Provided</div><div class="field-value">{{ "Yes" if fields.medical_provided else "No" }}</div></div>
+    {% if fields.injury_description %}
+    <div class="field"><div class="field-label">Injury Description</div><div class="field-value">{{ fields.injury_description }}</div></div>
+    {% endif %}
+  </div>
+</div>
+{% endif %}
+<div class="section">
+  <div class="section-label">Equipment</div>
+  <div class="grid">
+    <div class="field"><div class="field-label">Firearm Drawn</div><div class="field-value">{{ "Yes" if fields.firearm_drawn else "No" }}</div></div>
+    <div class="field"><div class="field-label">Taser Deployed</div><div class="field-value">{{ "Yes" if fields.taser_deployed else "No" }}</div></div>
+    <div class="field"><div class="field-label">OC Deployed</div><div class="field-value">{{ "Yes" if fields.oc_deployed else "No" }}</div></div>
+    <div class="field"><div class="field-label">Vehicle Pursuit</div><div class="field-value">{{ "Yes" if fields.vehicle_pursuit else "No" }}</div></div>
+    <div class="field"><div class="field-label">BWC Active</div><div class="field-value">{{ "Yes" if fields.bwc_active else "No" }}</div></div>
+  </div>
+</div>
+{% endblock %}
