@@ -1,23 +1,16 @@
 {
-  "name": "@patrolrms/mobile",
+  "name": "@patrolrms/desktop",
   "version": "1.0.0",
   "private": true,
+  "main": "dist-electron/main.js",
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build",
     "preview": "vite preview",
-    "cap:sync": "npx cap sync",
-    "cap:android": "npx cap open android"
+    "electron:dev": "concurrently \"vite\" \"wait-on tcp:5173 && electron .\"",
+    "electron:build": "tsc -p tsconfig.electron.json && vite build && electron-builder"
   },
   "dependencies": {
-    "@capacitor/android": "^6.0.0",
-    "@capacitor/camera": "^6.0.0",
-    "@capacitor/core": "^6.0.0",
-    "@capacitor/filesystem": "^6.0.0",
-    "@capacitor/haptics": "^6.0.0",
-    "@capacitor/network": "^6.0.0",
-    "@capacitor/push-notifications": "^6.0.0",
-    "@capacitor-community/secure-storage-plugin": "^0.7.0",
     "@tanstack/react-query": "^5.45.1",
     "axios": "^1.7.2",
     "dexie": "^3.2.7",
@@ -34,9 +27,33 @@
     "@types/react-dom": "^18.3.0",
     "@vitejs/plugin-react": "^4.3.1",
     "autoprefixer": "^10.4.19",
+    "concurrently": "^8.2.2",
+    "cross-env": "^7.0.3",
+    "electron": "^31.0.0",
+    "electron-builder": "^24.13.3",
     "postcss": "^8.4.39",
     "tailwindcss": "^3.4.6",
     "typescript": "^5.4.5",
-    "vite": "^5.3.3"
+    "vite": "^5.3.3",
+    "wait-on": "^7.2.0"
+  },
+  "build": {
+    "appId": "com.patrolrms.desktop",
+    "productName": "PatrolRMS",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "dist-electron/**/*"
+    ],
+    "win": {
+      "target": ["nsis"],
+      "icon": "public/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
   }
 }

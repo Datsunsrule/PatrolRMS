@@ -280,12 +280,12 @@ export function OfflineBanner() {
 // ── Modal ─────────────────────────────────────────────────────────────────────
 export function Modal({ title, children, onClose }: { title: string; children: React.ReactNode; onClose: () => void }) {
   return (
-    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center">
+    <div className="fixed inset-0 z-50 flex items-center justify-center">
       <div className="absolute inset-0 bg-black/50" onClick={onClose} />
-      <div className="relative bg-white rounded-t-2xl sm:rounded-2xl w-full max-w-lg p-5 max-h-[90vh] overflow-y-auto">
+      <div className="relative bg-white rounded-2xl w-full max-w-lg p-6 max-h-[90vh] overflow-y-auto shadow-xl">
         <div className="flex items-center justify-between mb-4">
           <h3 className="font-bold text-base">{title}</h3>
-          <button onClick={onClose} className="text-textMuted hover:text-text p-1">✕</button>
+          <button onClick={onClose} className="text-textMuted hover:text-text p-1 text-lg leading-none">✕</button>
         </div>
         {children}
       </div>

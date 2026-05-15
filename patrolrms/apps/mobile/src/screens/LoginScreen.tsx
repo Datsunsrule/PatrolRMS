@@ -51,7 +51,7 @@ export default function LoginScreen() {
 
       <div
         ref={cardRef}
-        className={`relative z-10 w-full max-w-xs mx-4 rounded-2xl p-7 ${shake ? 'shake' : ''}`}
+        className={`relative z-10 w-full max-w-sm mx-4 rounded-2xl p-8 ${shake ? 'shake' : ''}`}
         style={{ background: 'rgba(0,0,0,0.08)', backdropFilter: 'blur(3px)' }}
       >
         {/* Logo */}

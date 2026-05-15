@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { casesApi, queueApi } from '../api/endpoints';
 import { useAuthStore } from '../store/authStore';
-import { TopBar, StatusBadge, PriorityBar, Card, StatusFooter, Modal } from '../components/ui';
+import { StatusBadge, PriorityBar, Modal } from '../components/ui';
 import { CRIME_TYPES } from '../types';
 import type { Case } from '../types';
 
@@ -15,7 +15,6 @@ export default function CaseListScreen() {
   const { user, currentLocation, token } = useAuthStore();
 
   const [search, setSearch] = useState('');
-  const [expanded, setExpanded] = useState<string | null>(null);
   const [pendingCount, setPendingCount] = useState(0);
   const [showNewModal, setShowNewModal] = useState(false);
   const [newCrimeType, setNewCrimeType] = useState('');
@@ -35,7 +34,6 @@ export default function CaseListScreen() {
     if (qStats) setPendingCount(qStats.pending);
   }, [qStats]);
 
-  // Real-time WebSocket for supervisor badge
   useEffect(() => {
     if (!token || !WS_URL) return;
     const ws = new WebSocket(`${WS_URL}/queue/ws?token=${token}`);
@@ -65,85 +63,106 @@ export default function CaseListScreen() {
 
   return (
     <div className="h-full flex flex-col bg-bg">
-      <TopBar
-        title="Case Queue"
-        subtitle={currentLocation?.label}
-        onHome={() => navigate('/')}
-        rightContent={
-          user?.role !== 'officer' ? (
-            <button onClick={() => navigate('/queue')}
-              className="relative ml-2 bg-[#1a1a2e] text-white rounded-lg px-3 py-1.5 text-xs font-bold flex items-center gap-1">
-              Queue
+      {/* Toolbar */}
+      <div className="flex items-center justify-between px-6 py-4 bg-white border-b border-border shrink-0">
+        <div>
+          <h1 className="font-bold text-lg text-text">Case Queue</h1>
+          <p className="text-xs text-textMuted">{currentLocation?.label || 'No location set'}</p>
+        </div>
+        <div className="flex items-center gap-3">
+          {user?.role !== 'officer' && (
+            <button
+              onClick={() => navigate('/queue')}
+              className="relative px-4 py-2 bg-[#1a1a2e] text-white text-sm font-bold rounded-lg flex items-center gap-2 hover:bg-[#2d2d45] transition-colors"
+            >
+              Supervisor Queue
               {pendingCount > 0 && (
-                <span className="absolute -top-1.5 -right-1.5 bg-danger text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">
+                <span className="bg-danger text-white text-[10px] font-bold min-w-[20px] h-5 rounded-full flex items-center justify-center px-1">
                   {pendingCount > 9 ? '9+' : pendingCount}
                 </span>
               )}
             </button>
-          ) : undefined
-        }
-      />
+          )}
+          <button
+            onClick={() => setShowNewModal(true)}
+            className="px-4 py-2 bg-accent text-white text-sm font-bold rounded-lg hover:bg-accentHov transition-colors"
+          >
+            + New Case
+          </button>
+        </div>
+      </div>
 
-      {/* Search + New */}
-      <div className="flex gap-2 px-4 py-3 bg-white border-b border-border">
-        <div className="flex-1 relative">
+      {/* Search */}
+      <div className="px-6 py-3 bg-white border-b border-border shrink-0">
+        <div className="relative max-w-lg">
           <svg className="absolute left-3 top-1/2 -translate-y-1/2 text-textMuted" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
             <circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" />
           </svg>
           <input
-            type="text" value={search} onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search cases…"
+            type="text"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder="Search by case number, crime type, or officer…"
             className="w-full pl-8 pr-3 py-2 bg-surfaceAlt border border-border rounded-lg text-sm focus:outline-none focus:border-borderFocus"
           />
         </div>
-        <button onClick={() => setShowNewModal(true)}
-          className="px-4 py-2 bg-accent text-white text-sm font-bold rounded-lg hover:bg-accentHov transition-colors shrink-0">
-          + New
-        </button>
       </div>
 
-      {/* Case list */}
-      <div className="flex-1 overflow-y-auto px-4 py-3 flex flex-col gap-2">
-        {isLoading && <p className="text-textMuted text-sm text-center py-8">Loading cases…</p>}
-        {!isLoading && cases.length === 0 && (
-          <p className="text-textMuted text-sm text-center py-8">No cases found</p>
-        )}
-        {cases.map((c) => (
-          <Card key={c.id}>
-            <button className="w-full text-left" onClick={() => setExpanded(expanded === c.id ? null : c.id)}>
-              <div className="flex gap-0">
-                <PriorityBar priority={c.priority} />
-                <div className="flex-1 p-3">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="font-bold text-sm text-text">{c.case_number}</span>
-                    <div className="flex gap-1.5 items-center">
-                      <StatusBadge status={c.priority} />
-                      <StatusBadge status={c.status} />
-                    </div>
-                  </div>
-                  <div className="text-xs text-textSub mt-0.5">{c.crime_type}</div>
-                  <div className="flex items-center gap-2 mt-1">
-                    <span className="text-[11px] text-textMuted">{c.officer_name || '—'}</span>
-                    <span className="text-textMuted">·</span>
-                    <span className="text-[11px] text-textMuted">{c.incident_date || 'No date'}</span>
-                  </div>
-                </div>
-              </div>
-            </button>
-            {expanded === c.id && (
-              <div className="px-3 pb-3 pt-0 border-t border-border">
-                <button
-                  onClick={() => navigate(`/cases/${c.id}/action`)}
-                  className="w-full mt-2 py-2 bg-accent text-white text-sm font-bold rounded-lg hover:bg-accentHov transition-colors">
-                  Open Case →
-                </button>
-              </div>
+      {/* Table */}
+      <div className="flex-1 overflow-y-auto">
+        <table className="w-full border-collapse">
+          <thead className="sticky top-0 bg-white z-10" style={{ borderBottom: '2px solid #e1e4e8' }}>
+            <tr>
+              {['Case Number', 'Crime Type', 'Officer', 'Date', 'Priority', 'Status', ''].map((h) => (
+                <th
+                  key={h}
+                  className="px-5 py-3 text-left text-[11px] font-bold uppercase tracking-wider text-textSub whitespace-nowrap"
+                >
+                  {h}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {isLoading && (
+              <tr>
+                <td colSpan={7} className="px-5 py-12 text-center text-textMuted text-sm">
+                  Loading cases…
+                </td>
+              </tr>
             )}
-          </Card>
-        ))}
+            {!isLoading && cases.length === 0 && (
+              <tr>
+                <td colSpan={7} className="px-5 py-12 text-center text-textMuted text-sm">
+                  No cases found
+                </td>
+              </tr>
+            )}
+            {cases.map((c) => (
+              <tr
+                key={c.id}
+                className="border-b border-border hover:bg-surfaceAlt cursor-pointer transition-colors"
+                onClick={() => navigate(`/cases/${c.id}/action`)}
+              >
+                <td className="px-5 py-3.5">
+                  <div className="flex items-center gap-2.5">
+                    <PriorityBar priority={c.priority} />
+                    <span className="font-mono font-bold text-sm text-text">{c.case_number}</span>
+                  </div>
+                </td>
+                <td className="px-5 py-3.5 text-sm text-text max-w-[200px] truncate">{c.crime_type}</td>
+                <td className="px-5 py-3.5 text-sm text-textSub whitespace-nowrap">{c.officer_name || '—'}</td>
+                <td className="px-5 py-3.5 text-sm text-textMuted whitespace-nowrap">{c.incident_date || '—'}</td>
+                <td className="px-5 py-3.5"><StatusBadge status={c.priority} /></td>
+                <td className="px-5 py-3.5"><StatusBadge status={c.status} /></td>
+                <td className="px-5 py-3.5 text-right">
+                  <span className="text-xs font-semibold text-accent hover:underline">Open →</span>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </div>
-
-      <StatusFooter userId={user?.badge_number} screen="Cases" location={currentLocation?.code} />
 
       {/* New Case Modal */}
       {showNewModal && (
